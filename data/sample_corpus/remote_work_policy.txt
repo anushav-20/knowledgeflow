@@ -1,0 +1,16 @@
+POL-HR-021 REMOTE WORK POLICY
+
+1. Eligibility
+Employees may work remotely up to 3 days per week after they complete the 90-day probation period. Roles that require on-site hardware are excluded and are listed in the People Portal.
+
+2. Home office stipend
+A one-time home office stipend of $600 is available after probation. Meridian also reimburses internet costs of up to $40 per month.
+
+3. Working from abroad
+Working from another country is limited to 20 days per calendar year. Each request must be approved by People Operations and Finance because of tax and legal exposure.
+
+4. Security requirements
+Remote workers must connect through the corporate VPN and use a company-managed laptop. Device and password rules are defined in POL-IT-003.
+
+5. Collaboration
+Teams agree on at least two shared on-site days each week. Meetings should be scheduled inside core hours so that remote colleagues can attend.

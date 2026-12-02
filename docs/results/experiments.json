@@ -1,0 +1,1235 @@
+{
+  "environment": {
+    "kf_version": "1.0.0",
+    "python": "3.13.18",
+    "embedder": "lsa",
+    "reranker": "lexical",
+    "answerer": "extractive (no LLM)",
+    "documents": 13,
+    "chunks_recursive": 79,
+    "questions": 46,
+    "answerable": 43,
+    "unanswerable": 3
+  },
+  "runs": [
+    {
+      "group": "E1 mode",
+      "name": "BM25 only",
+      "params": {
+        "mode": "bm25",
+        "fusion": "rrf"
+      },
+      "metrics": {
+        "recall@1": 0.7895348837209303,
+        "recall@3": 0.9383720930232559,
+        "recall@5": 0.9767441860465116,
+        "recall@10": 0.9767441860465116,
+        "mrr": 0.9038759689922482,
+        "ndcg@10": 0.9213065185550379,
+        "precision@5": 0.2325581395348837,
+        "hit@1": 0.8604651162790697
+      },
+      "ci": {
+        "recall@5": [
+          0.9302325581395349,
+          1.0
+        ],
+        "mrr": [
+          0.825562015503876,
+          0.9690116279069767
+        ],
+        "ndcg@10": [
+          0.8545822666913633,
+          0.9756531921901618
+        ]
+      },
+      "latency_ms": {
+        "p50": 0.03995599990957999,
+        "p95": 0.07300269999177543,
+        "mean": 0.042512255774010216
+      },
+      "by_type": {
+        "comparative": {
+          "n": 5,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "n": 9,
+          "recall@5": 1.0,
+          "mrr": 0.925925925925926
+        },
+        "multi_part": {
+          "n": 4,
+          "recall@5": 1.0,
+          "mrr": 0.8
+        },
+        "paraphrase": {
+          "n": 25,
+          "recall@5": 0.96,
+          "mrr": 0.8933333333333333
+        }
+      },
+      "extra": {
+        "chunks": 79
+      }
+    },
+    {
+      "group": "E1 mode",
+      "name": "Vector only (Qdrant)",
+      "params": {
+        "mode": "vector",
+        "fusion": "rrf"
+      },
+      "metrics": {
+        "recall@1": 0.7895348837209303,
+        "recall@3": 0.9383720930232559,
+        "recall@5": 0.9709302325581395,
+        "recall@10": 0.9767441860465116,
+        "mrr": 0.9038759689922481,
+        "ndcg@10": 0.9202605571154854,
+        "precision@5": 0.22790697674418603,
+        "hit@1": 0.8604651162790697
+      },
+      "ci": {
+        "recall@5": [
+          0.9186046511627907,
+          1.0
+        ],
+        "mrr": [
+          0.8232364341085271,
+          0.9689922480620156
+        ],
+        "ndcg@10": [
+          0.8508877229610858,
+          0.9749416660834516
+        ]
+      },
+      "latency_ms": {
+        "p50": 1.1288730001979275,
+        "p95": 1.2150883000686008,
+        "mean": 1.1430802791183787
+      },
+      "by_type": {
+        "comparative": {
+          "n": 5,
+          "recall@5": 0.95,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "n": 9,
+          "recall@5": 1.0,
+          "mrr": 0.925925925925926
+        },
+        "multi_part": {
+          "n": 4,
+          "recall@5": 1.0,
+          "mrr": 0.8
+        },
+        "paraphrase": {
+          "n": 25,
+          "recall@5": 0.96,
+          "mrr": 0.8933333333333333
+        }
+      },
+      "extra": {
+        "chunks": 79
+      }
+    },
+    {
+      "group": "E1 mode",
+      "name": "Hybrid, RRF",
+      "params": {
+        "mode": "hybrid",
+        "fusion": "rrf"
+      },
+      "metrics": {
+        "recall@1": 0.8127906976744187,
+        "recall@3": 0.9383720930232559,
+        "recall@5": 0.9767441860465116,
+        "recall@10": 0.9767441860465116,
+        "mrr": 0.9155038759689923,
+        "ndcg@10": 0.9294916889826013,
+        "precision@5": 0.2325581395348837,
+        "hit@1": 0.8837209302325582
+      },
+      "ci": {
+        "recall@5": [
+          0.9302325581395349,
+          1.0
+        ],
+        "mrr": [
+          0.8364341085271318,
+          0.9767441860465116
+        ],
+        "ndcg@10": [
+          0.8631035604450121,
+          0.9805921479182528
+        ]
+      },
+      "latency_ms": {
+        "p50": 1.650229999995645,
+        "p95": 1.7868228000224917,
+        "mean": 1.6502022558280407
+      },
+      "by_type": {
+        "comparative": {
+          "n": 5,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "n": 9,
+          "recall@5": 1.0,
+          "mrr": 0.925925925925926
+        },
+        "multi_part": {
+          "n": 4,
+          "recall@5": 1.0,
+          "mrr": 0.8
+        },
+        "paraphrase": {
+          "n": 25,
+          "recall@5": 0.96,
+          "mrr": 0.9133333333333333
+        }
+      },
+      "extra": {
+        "chunks": 79
+      }
+    },
+    {
+      "group": "E1 mode",
+      "name": "Hybrid, weighted (alpha=0.5)",
+      "params": {
+        "mode": "hybrid",
+        "fusion": "weighted"
+      },
+      "metrics": {
+        "recall@1": 0.8127906976744187,
+        "recall@3": 0.9383720930232559,
+        "recall@5": 0.9767441860465116,
+        "recall@10": 0.9767441860465116,
+        "mrr": 0.9155038759689923,
+        "ndcg@10": 0.929889547541748,
+        "precision@5": 0.2325581395348837,
+        "hit@1": 0.8837209302325582
+      },
+      "ci": {
+        "recall@5": [
+          0.9302325581395349,
+          1.0
+        ],
+        "mrr": [
+          0.8364341085271318,
+          0.9767441860465116
+        ],
+        "ndcg@10": [
+          0.8635083062758603,
+          0.9820962974661592
+        ]
+      },
+      "latency_ms": {
+        "p50": 1.365450999855966,
+        "p95": 1.7329345002508487,
+        "mean": 1.432597348824391
+      },
+      "by_type": {
+        "comparative": {
+          "n": 5,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "n": 9,
+          "recall@5": 1.0,
+          "mrr": 0.925925925925926
+        },
+        "multi_part": {
+          "n": 4,
+          "recall@5": 1.0,
+          "mrr": 0.8
+        },
+        "paraphrase": {
+          "n": 25,
+          "recall@5": 0.96,
+          "mrr": 0.9133333333333333
+        }
+      },
+      "extra": {
+        "chunks": 79
+      }
+    },
+    {
+      "group": "E2 rerank",
+      "name": "Hybrid, no reranking",
+      "params": {
+        "rerank": false
+      },
+      "metrics": {
+        "recall@1": 0.8127906976744187,
+        "recall@3": 0.9383720930232559,
+        "recall@5": 0.9767441860465116,
+        "recall@10": 0.9767441860465116,
+        "mrr": 0.9155038759689923,
+        "ndcg@10": 0.9294916889826013,
+        "precision@5": 0.2325581395348837,
+        "hit@1": 0.8837209302325582
+      },
+      "ci": {
+        "recall@5": [
+          0.9302325581395349,
+          1.0
+        ],
+        "mrr": [
+          0.8364341085271318,
+          0.9767441860465116
+        ],
+        "ndcg@10": [
+          0.8631035604450121,
+          0.9805921479182528
+        ]
+      },
+      "latency_ms": {
+        "p50": 1.307167000049958,
+        "p95": 1.4387462002105167,
+        "mean": 1.3260186976875175
+      },
+      "by_type": {
+        "comparative": {
+          "n": 5,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "n": 9,
+          "recall@5": 1.0,
+          "mrr": 0.925925925925926
+        },
+        "multi_part": {
+          "n": 4,
+          "recall@5": 1.0,
+          "mrr": 0.8
+        },
+        "paraphrase": {
+          "n": 25,
+          "recall@5": 0.96,
+          "mrr": 0.9133333333333333
+        }
+      },
+      "extra": {
+        "chunks": 79
+      }
+    },
+    {
+      "group": "E2 rerank",
+      "name": "+ lexical reranker alone (ablation)",
+      "params": {
+        "rerank": true,
+        "reranker": "lexical, first_stage_weight=0"
+      },
+      "metrics": {
+        "recall@1": 0.7430232558139535,
+        "recall@3": 0.8918604651162791,
+        "recall@5": 0.9534883720930233,
+        "recall@10": 0.9534883720930233,
+        "mrr": 0.8631782945736436,
+        "ndcg@10": 0.8833817280926867,
+        "precision@5": 0.22790697674418603,
+        "hit@1": 0.813953488372093
+      },
+      "ci": {
+        "recall@5": [
+          0.8837209302325582,
+          1.0
+        ],
+        "mrr": [
+          0.7697577519379846,
+          0.9457558139534884
+        ],
+        "ndcg@10": [
+          0.7998734114091153,
+          0.9536098940074502
+        ]
+      },
+      "latency_ms": {
+        "p50": 1.9446310002422251,
+        "p95": 2.3929599998155027,
+        "mean": 2.1087481162646515
+      },
+      "by_type": {
+        "comparative": {
+          "n": 5,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "n": 9,
+          "recall@5": 1.0,
+          "mrr": 0.925925925925926
+        },
+        "multi_part": {
+          "n": 4,
+          "recall@5": 1.0,
+          "mrr": 0.8
+        },
+        "paraphrase": {
+          "n": 25,
+          "recall@5": 0.92,
+          "mrr": 0.8233333333333333
+        }
+      },
+      "extra": {
+        "chunks": 79
+      }
+    },
+    {
+      "group": "E2 rerank",
+      "name": "+ reranker (lexical)",
+      "params": {
+        "rerank": true,
+        "reranker": "lexical"
+      },
+      "metrics": {
+        "recall@1": 0.766279069767442,
+        "recall@3": 0.9151162790697674,
+        "recall@5": 0.9767441860465116,
+        "recall@10": 0.9767441860465116,
+        "mrr": 0.8864341085271318,
+        "ndcg@10": 0.9080664385102328,
+        "precision@5": 0.2325581395348837,
+        "hit@1": 0.8372093023255814
+      },
+      "ci": {
+        "recall@5": [
+          0.9302325581395349,
+          1.0
+        ],
+        "mrr": [
+          0.8015406976744186,
+          0.9593023255813954
+        ],
+        "ndcg@10": [
+          0.8369623144497577,
+          0.9673261967143775
+        ]
+      },
+      "latency_ms": {
+        "p50": 2.008699000271008,
+        "p95": 3.885246999925583,
+        "mean": 2.2470747674687606
+      },
+      "by_type": {
+        "comparative": {
+          "n": 5,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "n": 9,
+          "recall@5": 1.0,
+          "mrr": 0.925925925925926
+        },
+        "multi_part": {
+          "n": 4,
+          "recall@5": 1.0,
+          "mrr": 0.8
+        },
+        "paraphrase": {
+          "n": 25,
+          "recall@5": 0.96,
+          "mrr": 0.8633333333333333
+        }
+      },
+      "extra": {
+        "chunks": 79
+      }
+    },
+    {
+      "group": "E3 chunking",
+      "name": "Fixed, 110 words",
+      "params": {
+        "chunking": "fixed",
+        "words": 110,
+        "overlap": 20
+      },
+      "metrics": {
+        "recall@1": 0.8116279069767441,
+        "recall@3": 0.9534883720930233,
+        "recall@5": 0.9767441860465116,
+        "recall@10": 1.0,
+        "mrr": 0.9234496124031009,
+        "ndcg@10": 0.9401795751430284,
+        "precision@5": 0.23720930232558138,
+        "hit@1": 0.8837209302325582
+      },
+      "ci": {
+        "recall@5": [
+          0.9302325581395349,
+          1.0
+        ],
+        "mrr": [
+          0.85656492248062,
+          0.9825581395348837
+        ],
+        "ndcg@10": [
+          0.8899233860156217,
+          0.9848929615632925
+        ]
+      },
+      "latency_ms": {
+        "p50": 2.7826179998555745,
+        "p95": 7.314521799935392,
+        "mean": 3.3000234651131737
+      },
+      "by_type": {
+        "comparative": {
+          "n": 5,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "n": 9,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "multi_part": {
+          "n": 4,
+          "recall@5": 1.0,
+          "mrr": 0.875
+        },
+        "paraphrase": {
+          "n": 25,
+          "recall@5": 0.96,
+          "mrr": 0.8883333333333333
+        }
+      },
+      "extra": {
+        "chunks": 24,
+        "mean_chunk_words": 83.29166666666667,
+        "max_chunk_words": 110
+      }
+    },
+    {
+      "group": "E3 chunking",
+      "name": "Fixed, 40 words",
+      "params": {
+        "chunking": "fixed",
+        "words": 40,
+        "overlap": 8
+      },
+      "metrics": {
+        "recall@1": 0.6511627906976745,
+        "recall@3": 0.8116279069767441,
+        "recall@5": 0.8627906976744186,
+        "recall@10": 0.8674418604651162,
+        "mrr": 0.812015503875969,
+        "ndcg@10": 0.8357261855410817,
+        "precision@5": 0.22325581395348837,
+        "hit@1": 0.7441860465116279
+      },
+      "ci": {
+        "recall@5": [
+          0.7604651162790699,
+          0.9465116279069768
+        ],
+        "mrr": [
+          0.7112403100775193,
+          0.9069767441860465
+        ],
+        "ndcg@10": [
+          0.741613105346748,
+          0.9211386469995939
+        ]
+      },
+      "latency_ms": {
+        "p50": 2.6860730004045763,
+        "p95": 3.0149086002438708,
+        "mean": 2.65237816280882
+      },
+      "by_type": {
+        "comparative": {
+          "n": 5,
+          "recall@5": 0.82,
+          "mrr": 0.9
+        },
+        "keyword": {
+          "n": 9,
+          "recall@5": 0.8333333333333334,
+          "mrr": 0.7592592592592592
+        },
+        "multi_part": {
+          "n": 4,
+          "recall@5": 0.875,
+          "mrr": 0.8125
+        },
+        "paraphrase": {
+          "n": 25,
+          "recall@5": 0.88,
+          "mrr": 0.8133333333333332
+        }
+      },
+      "extra": {
+        "chunks": 57,
+        "mean_chunk_words": 37.3859649122807,
+        "max_chunk_words": 40
+      }
+    },
+    {
+      "group": "E3 chunking",
+      "name": "Recursive (section + sentence), 110 words",
+      "params": {
+        "chunking": "recursive",
+        "words": 110,
+        "overlap": 20
+      },
+      "metrics": {
+        "recall@1": 0.766279069767442,
+        "recall@3": 0.9151162790697674,
+        "recall@5": 0.9767441860465116,
+        "recall@10": 0.9767441860465116,
+        "mrr": 0.8864341085271318,
+        "ndcg@10": 0.9080664385102328,
+        "precision@5": 0.2325581395348837,
+        "hit@1": 0.8372093023255814
+      },
+      "ci": {
+        "recall@5": [
+          0.9302325581395349,
+          1.0
+        ],
+        "mrr": [
+          0.8015406976744186,
+          0.9593023255813954
+        ],
+        "ndcg@10": [
+          0.8369623144497577,
+          0.9673261967143775
+        ]
+      },
+      "latency_ms": {
+        "p50": 2.0350559998405515,
+        "p95": 5.345309300173538,
+        "mean": 2.3556090697829224
+      },
+      "by_type": {
+        "comparative": {
+          "n": 5,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "n": 9,
+          "recall@5": 1.0,
+          "mrr": 0.925925925925926
+        },
+        "multi_part": {
+          "n": 4,
+          "recall@5": 1.0,
+          "mrr": 0.8
+        },
+        "paraphrase": {
+          "n": 25,
+          "recall@5": 0.96,
+          "mrr": 0.8633333333333333
+        }
+      },
+      "extra": {
+        "chunks": 79,
+        "mean_chunk_words": 22.518987341772153,
+        "max_chunk_words": 64
+      }
+    },
+    {
+      "group": "E3 chunking",
+      "name": "Semantic (LlamaIndex splitter)",
+      "params": {
+        "chunking": "semantic",
+        "words": 110,
+        "overlap": 20
+      },
+      "metrics": {
+        "recall@1": 0.7755813953488372,
+        "recall@3": 0.9476744186046512,
+        "recall@5": 0.9767441860465116,
+        "recall@10": 0.9767441860465116,
+        "mrr": 0.8856589147286822,
+        "ndcg@10": 0.9084094491080198,
+        "precision@5": 0.2325581395348837,
+        "hit@1": 0.8372093023255814
+      },
+      "ci": {
+        "recall@5": [
+          0.9302325581395349,
+          1.0
+        ],
+        "mrr": [
+          0.8023255813953488,
+          0.9573643410852715
+        ],
+        "ndcg@10": [
+          0.8372048156219293,
+          0.9681611570598013
+        ]
+      },
+      "latency_ms": {
+        "p50": 2.4057040000116103,
+        "p95": 3.334893900228053,
+        "mean": 2.539317000006376
+      },
+      "by_type": {
+        "comparative": {
+          "n": 5,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "n": 9,
+          "recall@5": 1.0,
+          "mrr": 0.925925925925926
+        },
+        "multi_part": {
+          "n": 4,
+          "recall@5": 1.0,
+          "mrr": 0.8333333333333334
+        },
+        "paraphrase": {
+          "n": 25,
+          "recall@5": 0.96,
+          "mrr": 0.8566666666666666
+        }
+      },
+      "extra": {
+        "chunks": 39,
+        "mean_chunk_words": 45.61538461538461,
+        "max_chunk_words": 170
+      }
+    },
+    {
+      "group": "E4 query",
+      "name": "Raw question",
+      "params": {
+        "rewrite": false,
+        "decompose": false
+      },
+      "metrics": {
+        "recall@1": 0.766279069767442,
+        "recall@3": 0.9151162790697674,
+        "recall@5": 0.9767441860465116,
+        "recall@10": 0.9767441860465116,
+        "mrr": 0.8864341085271318,
+        "ndcg@10": 0.9080664385102328,
+        "precision@5": 0.2325581395348837,
+        "hit@1": 0.8372093023255814
+      },
+      "ci": {
+        "recall@5": [
+          0.9302325581395349,
+          1.0
+        ],
+        "mrr": [
+          0.8015406976744186,
+          0.9593023255813954
+        ],
+        "ndcg@10": [
+          0.8369623144497577,
+          0.9673261967143775
+        ]
+      },
+      "latency_ms": {
+        "p50": 2.6509570002417604,
+        "p95": 3.0393017003007117,
+        "mean": 2.483918813955232
+      },
+      "by_type": {
+        "comparative": {
+          "n": 5,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "n": 9,
+          "recall@5": 1.0,
+          "mrr": 0.925925925925926
+        },
+        "multi_part": {
+          "n": 4,
+          "recall@5": 1.0,
+          "mrr": 0.8
+        },
+        "paraphrase": {
+          "n": 25,
+          "recall@5": 0.96,
+          "mrr": 0.8633333333333333
+        }
+      },
+      "extra": {
+        "chunks": 79
+      }
+    },
+    {
+      "group": "E4 query",
+      "name": "+ rewrite and glossary expansion",
+      "params": {
+        "rewrite": true,
+        "decompose": false
+      },
+      "metrics": {
+        "recall@1": 0.766279069767442,
+        "recall@3": 0.9383720930232559,
+        "recall@5": 0.9534883720930233,
+        "recall@10": 0.9767441860465116,
+        "mrr": 0.889922480620155,
+        "ndcg@10": 0.9104493504772425,
+        "precision@5": 0.22790697674418603,
+        "hit@1": 0.8372093023255814
+      },
+      "ci": {
+        "recall@5": [
+          0.8837209302325582,
+          1.0
+        ],
+        "mrr": [
+          0.8046511627906977,
+          0.9612403100775194
+        ],
+        "ndcg@10": [
+          0.8398776943178365,
+          0.968936359479312
+        ]
+      },
+      "latency_ms": {
+        "p50": 2.003699999931996,
+        "p95": 2.301690099966436,
+        "mean": 2.0286583256398276
+      },
+      "by_type": {
+        "comparative": {
+          "n": 5,
+          "recall@5": 1.0,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "n": 9,
+          "recall@5": 1.0,
+          "mrr": 0.925925925925926
+        },
+        "multi_part": {
+          "n": 4,
+          "recall@5": 0.75,
+          "mrr": 0.775
+        },
+        "paraphrase": {
+          "n": 25,
+          "recall@5": 0.96,
+          "mrr": 0.8733333333333333
+        }
+      },
+      "extra": {
+        "chunks": 79
+      }
+    },
+    {
+      "group": "E4 query",
+      "name": "+ rewrite + decomposition",
+      "params": {
+        "rewrite": true,
+        "decompose": true
+      },
+      "metrics": {
+        "recall@1": 0.766279069767442,
+        "recall@3": 0.9290697674418605,
+        "recall@5": 0.944186046511628,
+        "recall@10": 0.9767441860465116,
+        "mrr": 0.889922480620155,
+        "ndcg@10": 0.906849003079428,
+        "precision@5": 0.22325581395348837,
+        "hit@1": 0.8372093023255814
+      },
+      "ci": {
+        "recall@5": [
+          0.8744186046511628,
+          1.0
+        ],
+        "mrr": [
+          0.8046511627906977,
+          0.9612403100775194
+        ],
+        "ndcg@10": [
+          0.8363914667536836,
+          0.9656678840531588
+        ]
+      },
+      "latency_ms": {
+        "p50": 2.107523000177025,
+        "p95": 6.5103164000902325,
+        "mean": 2.8668501628132175
+      },
+      "by_type": {
+        "comparative": {
+          "n": 5,
+          "recall@5": 0.9199999999999999,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "n": 9,
+          "recall@5": 1.0,
+          "mrr": 0.925925925925926
+        },
+        "multi_part": {
+          "n": 4,
+          "recall@5": 0.75,
+          "mrr": 0.775
+        },
+        "paraphrase": {
+          "n": 25,
+          "recall@5": 0.96,
+          "mrr": 0.8733333333333333
+        }
+      },
+      "extra": {
+        "chunks": 79
+      }
+    },
+    {
+      "group": "E4 query",
+      "name": "Adaptive (plan chosen per query)",
+      "params": {
+        "adaptive": true
+      },
+      "metrics": {
+        "recall@1": 0.7895348837209303,
+        "recall@3": 0.9290697674418605,
+        "recall@5": 0.944186046511628,
+        "recall@10": 0.9767441860465116,
+        "mrr": 0.9015503875968992,
+        "ndcg@10": 0.915432032066138,
+        "precision@5": 0.22325581395348837,
+        "hit@1": 0.8604651162790697
+      },
+      "ci": {
+        "recall@5": [
+          0.8744186046511628,
+          1.0
+        ],
+        "mrr": [
+          0.8248062015503876,
+          0.9689922480620156
+        ],
+        "ndcg@10": [
+          0.8493284359561334,
+          0.9718387168911136
+        ]
+      },
+      "latency_ms": {
+        "p50": 1.3134729997545946,
+        "p95": 6.253012399884028,
+        "mean": 2.213894790699225
+      },
+      "by_type": {
+        "comparative": {
+          "n": 5,
+          "recall@5": 0.9199999999999999,
+          "mrr": 1.0
+        },
+        "keyword": {
+          "n": 9,
+          "recall@5": 1.0,
+          "mrr": 0.925925925925926
+        },
+        "multi_part": {
+          "n": 4,
+          "recall@5": 0.75,
+          "mrr": 0.775
+        },
+        "paraphrase": {
+          "n": 25,
+          "recall@5": 0.96,
+          "mrr": 0.8933333333333333
+        }
+      },
+      "extra": {
+        "chunks": 79
+      }
+    },
+    {
+      "group": "E5 compression",
+      "name": "Without compression",
+      "params": {
+        "compress": false
+      },
+      "metrics": {
+        "evidence_in_context": 0.9534883720930233,
+        "context_precision": 0.3089147286821705,
+        "answer_f1": 0.5040643656814624,
+        "faithfulness": 1.0,
+        "answer_relevancy_proxy": 0.8708878485269325,
+        "false_abstain": 0.0,
+        "context_tokens": 146.6046511627907,
+        "context_tokens_uncompressed": 146.6046511627907,
+        "input_tokens": 160.46511627906978,
+        "output_tokens": 47.27906976744186,
+        "abstain_on_unanswerable": 0.0
+      },
+      "ci": {
+        "evidence_in_context": [
+          0.8837209302325582,
+          1.0
+        ],
+        "answer_f1": [
+          0.4129497899863169,
+          0.5962085099254893
+        ],
+        "faithfulness": [
+          1.0,
+          1.0
+        ]
+      },
+      "latency_ms": {
+        "p50": 2.177494000079605,
+        "p95": 8.246996500020032,
+        "mean": 3.3736135000075906
+      },
+      "by_type": {},
+      "extra": {
+        "strategies": {
+          "lookup": 37,
+          "comparative": 6,
+          "standard": 1,
+          "multi_part": 2
+        }
+      }
+    },
+    {
+      "group": "E5 compression",
+      "name": "With compression",
+      "params": {
+        "compress": true
+      },
+      "metrics": {
+        "evidence_in_context": 0.9302325581395349,
+        "context_precision": 0.5224252491694351,
+        "answer_f1": 0.5066143452816255,
+        "faithfulness": 1.0,
+        "answer_relevancy_proxy": 0.8712731454261514,
+        "false_abstain": 0.0,
+        "context_tokens": 74.83720930232558,
+        "context_tokens_uncompressed": 146.6046511627907,
+        "input_tokens": 88.69767441860465,
+        "output_tokens": 46.883720930232556,
+        "abstain_on_unanswerable": 0.0
+      },
+      "ci": {
+        "evidence_in_context": [
+          0.8604651162790697,
+          1.0
+        ],
+        "answer_f1": [
+          0.41649015421014707,
+          0.5981793968114004
+        ],
+        "faithfulness": [
+          1.0,
+          1.0
+        ]
+      },
+      "latency_ms": {
+        "p50": 3.699220500038791,
+        "p95": 9.739325249938702,
+        "mean": 4.788806413028832
+      },
+      "by_type": {},
+      "extra": {
+        "strategies": {
+          "lookup": 37,
+          "comparative": 6,
+          "standard": 1,
+          "multi_part": 2
+        }
+      }
+    },
+    {
+      "group": "E6 adaptive",
+      "name": "Always full (hybrid + rerank + compress)",
+      "params": {
+        "adaptive": false
+      },
+      "metrics": {
+        "evidence_in_context": 0.9302325581395349,
+        "context_precision": 0.46124031007751937,
+        "answer_f1": 0.4891820023622121,
+        "faithfulness": 1.0,
+        "answer_relevancy_proxy": 0.8786608507466871,
+        "false_abstain": 0.0,
+        "context_tokens": 88.6046511627907,
+        "context_tokens_uncompressed": 179.2325581395349,
+        "input_tokens": 102.46511627906976,
+        "output_tokens": 51.30232558139535,
+        "abstain_on_unanswerable": 0.0
+      },
+      "ci": {
+        "evidence_in_context": [
+          0.8604651162790697,
+          1.0
+        ],
+        "answer_f1": [
+          0.3948586052795286,
+          0.5829482852507994
+        ],
+        "faithfulness": [
+          1.0,
+          1.0
+        ]
+      },
+      "latency_ms": {
+        "p50": 4.598031999876184,
+        "p95": 6.372628000121949,
+        "mean": 4.772389152203291
+      },
+      "by_type": {},
+      "extra": {
+        "strategies": {
+          "fixed": 46
+        }
+      }
+    },
+    {
+      "group": "E6 adaptive",
+      "name": "Adaptive",
+      "params": {
+        "adaptive": true
+      },
+      "metrics": {
+        "evidence_in_context": 0.9302325581395349,
+        "context_precision": 0.5224252491694351,
+        "answer_f1": 0.5066143452816255,
+        "faithfulness": 1.0,
+        "answer_relevancy_proxy": 0.8712731454261514,
+        "false_abstain": 0.0,
+        "context_tokens": 74.83720930232558,
+        "context_tokens_uncompressed": 146.6046511627907,
+        "input_tokens": 88.69767441860465,
+        "output_tokens": 46.883720930232556,
+        "abstain_on_unanswerable": 0.0
+      },
+      "ci": {
+        "evidence_in_context": [
+          0.8604651162790697,
+          1.0
+        ],
+        "answer_f1": [
+          0.41649015421014707,
+          0.5981793968114004
+        ],
+        "faithfulness": [
+          1.0,
+          1.0
+        ]
+      },
+      "latency_ms": {
+        "p50": 3.7815364999005396,
+        "p95": 10.358962000054817,
+        "mean": 4.9543789348164236
+      },
+      "by_type": {},
+      "extra": {
+        "strategies": {
+          "lookup": 37,
+          "comparative": 6,
+          "standard": 1,
+          "multi_part": 2
+        }
+      }
+    }
+  ],
+  "by_type_e4": {
+    "Raw question": {
+      "comparative": {
+        "n": 5,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "keyword": {
+        "n": 9,
+        "recall@5": 1.0,
+        "mrr": 0.925925925925926
+      },
+      "multi_part": {
+        "n": 4,
+        "recall@5": 1.0,
+        "mrr": 0.8
+      },
+      "paraphrase": {
+        "n": 25,
+        "recall@5": 0.96,
+        "mrr": 0.8633333333333333
+      }
+    },
+    "+ rewrite and glossary expansion": {
+      "comparative": {
+        "n": 5,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "keyword": {
+        "n": 9,
+        "recall@5": 1.0,
+        "mrr": 0.925925925925926
+      },
+      "multi_part": {
+        "n": 4,
+        "recall@5": 0.75,
+        "mrr": 0.775
+      },
+      "paraphrase": {
+        "n": 25,
+        "recall@5": 0.96,
+        "mrr": 0.8733333333333333
+      }
+    },
+    "+ rewrite + decomposition": {
+      "comparative": {
+        "n": 5,
+        "recall@5": 0.9199999999999999,
+        "mrr": 1.0
+      },
+      "keyword": {
+        "n": 9,
+        "recall@5": 1.0,
+        "mrr": 0.925925925925926
+      },
+      "multi_part": {
+        "n": 4,
+        "recall@5": 0.75,
+        "mrr": 0.775
+      },
+      "paraphrase": {
+        "n": 25,
+        "recall@5": 0.96,
+        "mrr": 0.8733333333333333
+      }
+    },
+    "Adaptive (plan chosen per query)": {
+      "comparative": {
+        "n": 5,
+        "recall@5": 0.9199999999999999,
+        "mrr": 1.0
+      },
+      "keyword": {
+        "n": 9,
+        "recall@5": 1.0,
+        "mrr": 0.925925925925926
+      },
+      "multi_part": {
+        "n": 4,
+        "recall@5": 0.75,
+        "mrr": 0.775
+      },
+      "paraphrase": {
+        "n": 25,
+        "recall@5": 0.96,
+        "mrr": 0.8933333333333333
+      }
+    }
+  }
+}
